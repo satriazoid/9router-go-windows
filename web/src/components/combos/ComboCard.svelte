@@ -35,6 +35,7 @@
     copiedId?: string | null
     onSetStrategy: (combo: Combo, strategy: string) => void
     onToggleStoredOrder: (combo: Combo, respect: boolean) => void
+    onToggleCapabilityRoute: (combo: Combo, route: boolean) => void
     onOpenJudgePicker: (combo: Combo) => void
     onClearJudge: (comboName: string) => void
     onOpenRouterPicker: (combo: Combo) => void
@@ -53,6 +54,7 @@
     copiedId = null,
     onSetStrategy,
     onToggleStoredOrder,
+    onToggleCapabilityRoute,
     onOpenJudgePicker,
     onClearJudge,
     onOpenRouterPicker,
@@ -227,6 +229,21 @@
               class="size-3 shrink-0 cursor-pointer accent-brand-500"
             />
             <span>Respect stored order</span>
+          </label>
+          <!-- Capability route: filter members by the request's modality so a
+               text turn drops vision-only models and an image turn keeps only
+               vision-capable ones. Rotation still runs first. -->
+          <label
+            class="mt-1 flex cursor-pointer items-center gap-1.5 text-[10px] text-text-muted hover:text-text-main select-none"
+            title="Route by modality: text turns use reasoning models, image turns use vision models. Rotation still runs first; an empty result falls back to the full list."
+          >
+            <input
+              type="checkbox"
+              checked={strategyInfo.capabilityRoute === true}
+              onchange={(e) => onToggleCapabilityRoute(combo, e.currentTarget.checked)}
+              class="size-3 shrink-0 cursor-pointer accent-brand-500"
+            />
+            <span>Route by capability</span>
           </label>
         {/if}
       </div>

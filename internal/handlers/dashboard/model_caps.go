@@ -179,6 +179,8 @@ func publishCustomModelCaps(cm *db.CustomModel) {
 			caps.Vision = on
 		case "reasoning":
 			caps.Reasoning = on
+		case "coding":
+			caps.Coding = on
 		case "jailbreak", "uncensored", "unrestricted":
 			caps.Jailbreak = on
 		case "search":

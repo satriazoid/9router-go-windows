@@ -395,6 +395,55 @@ func ReorderByCapabilities(comboModels []string, required map[string]bool) []str
 	return order
 }
 
+// FilterByCapabilities narrows a combo's members to the ones that fit the
+// request's modality. Unlike ReorderByCapabilities it drops members, so the
+// capabilityRoute flag can keep vision-only models out of text turns and
+// reasoning models out of image turns.
+//
+//   - A turn needing a hard input capability (vision/pdf/audioInput/videoInput)
+//     keeps only members that satisfy every such capability.
+//   - A text-only turn keeps only members flagged Reasoning or Coding, which
+//     excludes vision-only models while keeping code models that are not
+//     reasoning models (e.g. north-mini-code).
+//
+// When the filter would empty the list it returns the original members, so a
+// misconfigured combo degrades to the old reorder behaviour rather than dead
+// ends with no candidate.
+func FilterByCapabilities(comboModels []string, required map[string]bool) []string {
+	if len(comboModels) <= 1 {
+		return comboModels
+	}
+
+	hard := requiredHardCaps(required)
+	keep := make([]string, 0, len(comboModels))
+	for _, m := range comboModels {
+		caps := modelEntryCaps(m)
+		if len(hard) > 0 {
+			if satisfiesAll(caps, hard) {
+				keep = append(keep, m)
+			}
+			continue
+		}
+		if caps.Reasoning || caps.Coding {
+			keep = append(keep, m)
+		}
+	}
+	if len(keep) == 0 {
+		return comboModels
+	}
+	return keep
+}
+
+// satisfiesAll reports whether a capability block covers every named capability.
+func satisfiesAll(caps providers.Capabilities, names []string) bool {
+	for _, c := range names {
+		if !capabilityFlag(caps, c) {
+			return false
+		}
+	}
+	return true
+}
+
 // capabilityTier scores one model entry: 0 covers hard+soft, 1 covers hard
 // only, 2 covers neither.
 func capabilityTier(modelEntry string, hard, soft []string) int {
@@ -439,6 +488,24 @@ func (h *ChatHandler) comboRespectsStoredOrder(comboName string) bool {
 		return false
 	}
 	return cfg.RespectStoredOrder
+}
+
+// comboCapabilityRoutes reports whether this combo asked to filter its members
+// by the request's detected modality (capabilityRoute flag). Same storage as
+// respectStoredOrder: the combo's own strategy row.
+func (h *ChatHandler) comboCapabilityRoutes(comboName string) bool {
+	if h.Repo == nil || comboName == "" {
+		return false
+	}
+	settings, err := h.Repo.GetSettings()
+	if err != nil || settings == nil {
+		return false
+	}
+	cfg, ok := settings.ComboStrategies[comboName]
+	if !ok {
+		return false
+	}
+	return cfg.CapabilityRoute
 }
 
 // comboFirstTokenTimeoutMs reports the configured time-to-first-token deadline
@@ -649,12 +716,22 @@ func (h *ChatHandler) handleComboFallback(ctx context.Context, w http.ResponseWr
 
 	// 2. Auto-capability-switch: float models that satisfy the request's required capabilities to the front.
 	// This ensures that if the rotated model lacks required capabilities (e.g., vision), a capable model overrides it.
-	if required := DetectRequiredCapabilities(body); len(required) > 0 {
+	required := DetectRequiredCapabilities(body)
+	if len(required) > 0 {
 		reordered := ReorderByCapabilities(models, required)
 		if reordered[0] != models[0] {
 			log.Info("combo", "auto-switch", "caps", keysString(required), "model", reordered[0])
 		}
 		models = reordered
+	}
+	// When the combo opted into capabilityRoute, drop the members that do not
+	// fit the turn's modality instead of only ranking them.
+	if h.comboCapabilityRoutes(comboName) {
+		filtered := FilterByCapabilities(models, required)
+		if len(filtered) != len(models) {
+			log.Info("combo", "capability-route", "caps", keysString(required), "models", len(filtered))
+		}
+		models = filtered
 	}
 
 	// If every model fails, retry the whole pass once after a bounded
@@ -994,9 +1071,12 @@ func (h *ChatHandler) handleMessagesComboFallback(ctx context.Context, w http.Re
 	} else {
 		models = h.applyComboStrategy(strategy, comboModels, comboName, stickyLimit, detectNewTurn(bodyJSON))
 	}
-	if required := DetectRequiredCapabilities(bodyJSON); len(required) > 0 {
-		reordered := ReorderByCapabilities(models, required)
-		models = reordered
+	required := DetectRequiredCapabilities(bodyJSON)
+	if len(required) > 0 {
+		models = ReorderByCapabilities(models, required)
+	}
+	if h.comboCapabilityRoutes(comboName) {
+		models = FilterByCapabilities(models, required)
 	}
 
 	// If every model fails, retry the whole pass once after a bounded

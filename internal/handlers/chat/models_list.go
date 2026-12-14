@@ -892,6 +892,9 @@ func (h *ChatHandler) registerCustomModelCaps(prefix, providerID string, cm *db.
 	if cm.Caps["reasoning"] {
 		caps.Reasoning = true
 	}
+	if cm.Caps["coding"] {
+		caps.Coding = true
+	}
 	if cm.Caps["search"] {
 		caps.Search = true
 	}

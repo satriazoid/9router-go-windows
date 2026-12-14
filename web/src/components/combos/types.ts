@@ -19,6 +19,14 @@ export interface ComboStrategyInfo {
    * which orders the models itself.
    */
   respectStoredOrder?: boolean
+  /**
+   * Filter the combo's members by the request's detected modality instead of
+   * only reordering them: a text turn keeps models flagged Reasoning (dropping
+   * vision-only members), and a turn carrying an image keeps only models with
+   * that capability. Rotation still runs first; an empty result falls back to
+   * the full member list.
+   */
+  capabilityRoute?: boolean
   /** Time-to-first-token timeout in ms for intermediate combo candidates. */
   firstTokenTimeoutMs?: number
 }

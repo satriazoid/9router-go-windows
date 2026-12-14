@@ -255,7 +255,7 @@
     draggedIdx = null
     dragOverIdx = null
   }
-  const VALID_NAME_REGEX = /^[a-zA-Z0-9_.-]+$/
+  const VALID_NAME_REGEX = /^[a-zA-Z0-9_.\- ]+$/
 
   function validateModalName(name: string): boolean {
     if (!name.trim()) {
@@ -263,7 +263,7 @@
       return false
     }
     if (!VALID_NAME_REGEX.test(name.trim())) {
-      modalNameError = 'Only letters, numbers, -, _ and . allowed'
+      modalNameError = 'Combo name may contain letters, numbers, spaces, hyphens, underscores and dots.'
       return false
     }
     modalNameError = ''
@@ -322,7 +322,7 @@
         error={modalNameError}
       />
       <p class="text-[10px] text-text-muted mt-0.5">
-        Only letters, numbers, -, _ and . allowed
+        Letters, numbers, spaces, hyphens, underscores and dots are allowed in combo names.
       </p>
     </div>
 

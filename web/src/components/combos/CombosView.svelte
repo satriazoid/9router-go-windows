@@ -196,6 +196,20 @@
       console.error('Failed to update stored-order flag:', e)
     }
   }
+  // Capability route filters members by the request modality: text turns use
+  // reasoning models, image turns use vision models. Stored beside the
+  // strategy like respectStoredOrder; rotation still runs first.
+  async function handleToggleCapabilityRoute(combo: Combo, route: boolean) {
+    const updated = { ...comboStrategies }
+    updated[combo.name] = { ...(updated[combo.name] || {}), capabilityRoute: route }
+    comboStrategies = updated
+    try {
+      await api.patchSettings({ comboStrategies: updated })
+      onRefresh()
+    } catch (e) {
+      console.error('Failed to update capability-route flag:', e)
+    }
+  }
 
   async function handleSetJudge(comboName: string, judgeModel: string) {
     const updated = updateJudgeModel(comboStrategies, comboName, judgeModel)
@@ -562,6 +576,7 @@
             {copiedId}
             onSetStrategy={handleSetStrategy}
             onToggleStoredOrder={handleToggleStoredOrder}
+            onToggleCapabilityRoute={handleToggleCapabilityRoute}
             onOpenJudgePicker={(c) => { editingCombo = c; openModelPicker('judge') }}
             onClearJudge={clearJudge}
             onOpenRouterPicker={(c) => { editingCombo = c; openModelPicker('router') }}

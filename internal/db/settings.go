@@ -33,6 +33,13 @@ type ComboStrategy struct {
 	// One evaluation plus session stickiness) and keeps the combo's own order
 	// on every failure path, so this flag is a no-op there.
 	RespectStoredOrder bool `json:"respectStoredOrder,omitempty"`
+	// CapabilityRoute makes the combo filter its members by the request's
+	// detected modality instead of only reordering them: a text turn keeps
+	// models flagged Reasoning (dropping vision-only members), and a turn that
+	// carries an image (or audio, pdf, video) keeps only models with that hard
+	// capability. Rotation still runs first; the filter never leaves the combo
+	// empty, falling back to the full member list when nothing qualifies.
+	CapabilityRoute bool `json:"capabilityRoute,omitempty"`
 	// FirstTokenTimeoutMs bounds time-to-first-token for intermediate combo members.
 	// If the candidate member takes longer than this to emit its first token, the
 	// request falls over to the next combo member. The last candidate member always

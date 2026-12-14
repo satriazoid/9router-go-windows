@@ -507,6 +507,59 @@ func TestDetectRequiredCapabilities(t *testing.T) {
 	})
 }
 
+func TestFilterByCapabilities(t *testing.T) {
+	// openai/gpt-4              reasoning=false vision=false coding=false
+	// openai/gpt-4o             reasoning=false vision=true  coding=false
+	// deepseek/deepseek-reasoner reasoning=true  vision=false coding=false
+	// nutaraline/north-mini-code reasoning=false vision=false coding=true (name)
+	tests := []struct {
+		name     string
+		models   []string
+		required map[string]bool
+		want     []string
+	}{
+		{
+			name:     "text turn keeps reasoning and coding members",
+			models:   []string{"openai/gpt-4o", "deepseek/deepseek-reasoner", "nutaraline/north-mini-code", "openai/gpt-4"},
+			required: nil,
+			want:     []string{"deepseek/deepseek-reasoner", "nutaraline/north-mini-code"},
+		},
+		{
+			name:     "vision turn keeps only vision members",
+			models:   []string{"openai/gpt-4o", "deepseek/deepseek-reasoner", "openai/gpt-4"},
+			required: map[string]bool{"vision": true},
+			want:     []string{"openai/gpt-4o"},
+		},
+		{
+			name:     "empty text result falls back to full list",
+			models:   []string{"openai/gpt-4o", "openai/gpt-4"},
+			required: nil,
+			want:     []string{"openai/gpt-4o", "openai/gpt-4"},
+		},
+		{
+			name:     "empty vision result falls back to full list",
+			models:   []string{"deepseek/deepseek-reasoner", "openai/gpt-4"},
+			required: map[string]bool{"vision": true},
+			want:     []string{"deepseek/deepseek-reasoner", "openai/gpt-4"},
+		},
+		{
+			name:     "single member untouched",
+			models:   []string{"openai/gpt-4"},
+			required: map[string]bool{"vision": true},
+			want:     []string{"openai/gpt-4"},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := FilterByCapabilities(tt.models, tt.required)
+			if !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("FilterByCapabilities() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
 func TestReorderByCapabilities(t *testing.T) {
 
 	// gemini-1.5-pro has audioInput=true, videoInput=true, vision=true

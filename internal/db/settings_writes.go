@@ -118,8 +118,11 @@ func (r *Repo) SetComboStrategy(comboName string, strat ComboStrategy) error {
 		if strat.FirstTokenTimeoutMs > 0 {
 			entry["firstTokenTimeoutMs"] = strat.FirstTokenTimeoutMs
 		}
+		if strat.CapabilityRoute {
+			entry["capabilityRoute"] = true
+		}
 
-		if strat.Strategy == "fallback" && strat.JudgeModel == "" && strat.FirstTokenTimeoutMs == 0 {
+		if strat.Strategy == "fallback" && strat.JudgeModel == "" && strat.FirstTokenTimeoutMs == 0 && !strat.CapabilityRoute {
 			delete(currentMap, comboName)
 		} else {
 			currentMap[comboName] = entry

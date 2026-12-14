@@ -126,6 +126,43 @@ var jailbreakNamePairs = [][2]string{
 	{"no", "limits"},
 }
 
+// codingNameMarkers are the tokens a model id carries when it is sold for code
+// generation. Matched as a hyphen/underscore/dot-delimited segment, not a
+// substring, so "decode" never reads as "code".
+var codingNameMarkers = []string{
+	"code",
+	"coder",
+	"coding",
+	"codex",
+	"codestral",
+	"codellama",
+	"codegemma",
+}
+
+// IsCodingModel reports whether a model id names itself a coding model
+// ("north-mini-code", "qwen3-coder", "gpt-5-codex"). It is the fallback half of
+// the Coding capability; an explicit flag wins either way because the caller
+// ORs the two.
+func IsCodingModel(model string) bool {
+	clean := model
+	if paren := strings.IndexByte(clean, '('); paren != -1 {
+		clean = strings.TrimSpace(clean[:paren])
+	}
+	if _, after, ok := strings.CutLast(clean, "/"); ok {
+		clean = after
+	}
+	lower := strings.ToLower(clean)
+	segments := strings.FieldsFunc(lower, func(r rune) bool {
+		return r == '-' || r == '_' || r == '.' || r == ' '
+	})
+	for _, seg := range segments {
+		if slices.Contains(codingNameMarkers, seg) {
+			return true
+		}
+	}
+	return false
+}
+
 // IsJailbreakModel reports whether a model id names itself uncensored.
 //
 // This is the fallback half of the Jailbreak capability: an operator who never
@@ -180,6 +217,12 @@ type Capabilities struct {
 	Search      bool
 	Tools       bool
 	Reasoning   bool
+	// Coding reports that the model is built for code generation (codex,
+	// coder, codestral, …). It is a routing hint, not a wire feature: no
+	// request path reads it except the combo capability router, which keeps
+	// coding models in text turns alongside reasoning models. The name
+	// heuristic below is the fallback for a model whose id already says so.
+	Coding bool
 	// Jailbreak reports that the model is uncensored / unrestricted — it
 	// accepts prompts a policy-filtered model refuses. It is not a modality
 	// and not a wire feature: nothing in the request path reads it, and no
@@ -1122,6 +1165,12 @@ func GetCapabilitiesForModel(provider, model string) Capabilities {
 	if !res.Vision && looksLikeVisionModel(baseModel) {
 		res.Vision = true
 	}
+	// Coding is a routing hint resolved the same way: a model id that names
+	// itself ("north-mini-code", "qwen3-coder") is a coding model when no
+	// table declares it. Only ever turns Coding ON.
+	if !res.Coding && IsCodingModel(baseModel) {
+		res.Coding = true
+	}
 
 	capsCacheMu.Lock()
 	capsCache[key] = res
@@ -1173,6 +1222,7 @@ func mergeCapabilities(base, overlay Capabilities) Capabilities {
 		Search:      base.Search || overlay.Search,
 		Tools:       overlay.Tools, // We made sure to set Tools:true in all overlays where it applies. If it's omitted, it becomes false. Wait, DefaultCapabilities has Tools=true. Let's make sure our maps above have Tools:true for everything except gpt-image-1.
 		Reasoning:   base.Reasoning || overlay.Reasoning,
+		Coding:      base.Coding || overlay.Coding,
 		// Thinking is a declaration, not a flag: an overlay that names no
 		// thinking format says nothing about thinking and must not clear the
 		// base ThinkingCanDisable=true. The whole block is taken from the
@@ -1216,6 +1266,7 @@ type CapabilitiesDetail struct {
 	Search                  bool    `json:"search"`
 	Tools                   bool    `json:"tools"`
 	Reasoning               bool    `json:"reasoning"`
+	Coding                  bool    `json:"coding"`
 	Jailbreak               bool    `json:"jailbreak"`
 	ThinkingFormat          *string `json:"thinkingFormat"`
 	ThinkingCanDisable      bool    `json:"thinkingCanDisable"`
@@ -1367,6 +1418,7 @@ func GetCapabilitiesDetailForModel(provider, model string) CapabilitiesDetail {
 		Search:                  caps.Search,
 		Tools:                   caps.Tools,
 		Reasoning:               caps.Reasoning,
+		Coding:                  caps.Coding || IsCodingModel(model),
 		Jailbreak:               caps.Jailbreak || IsJailbreakModel(model),
 		ThinkingFormat:          thinkingFormat,
 		ThinkingCanDisable:      caps.CanDisableThinking(),
@@ -1421,6 +1473,9 @@ func applyCustomCaps(dst *Capabilities, custom Capabilities) {
 	}
 	if custom.Reasoning {
 		dst.Reasoning = true
+	}
+	if custom.Coding {
+		dst.Coding = true
 	}
 	if custom.Jailbreak {
 		dst.Jailbreak = true
