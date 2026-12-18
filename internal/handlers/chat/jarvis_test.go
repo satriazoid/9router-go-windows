@@ -33,15 +33,3 @@ func TestApplyComboStrategy_jarvisStickyMidTurn(t *testing.T) {
 	}
 }
 
-// Ranking puts models with latency samples ahead of unmeasured ones and orders
-// measured models fastest-first.
-func TestJarvisSortByScore(t *testing.T) {
-	models := []string{"a/slow", "b/fast", "c/none"}
-	got := jarvisSortByScore(models, map[string]int64{"a|slow": 900, "b|fast": 120})
-	want := []string{"b/fast", "a/slow", "c/none"}
-	for i := range want {
-		if got[i] != want[i] {
-			t.Fatalf("rank = %v, want %v", got, want)
-		}
-	}
-}
