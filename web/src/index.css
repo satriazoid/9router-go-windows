@@ -10,20 +10,20 @@
  */
 
 @theme inline {
-  /* Brand scale — resolved per theme: terracotta for light (default),
-     dark green (#008000) for dark. See :root / .dark below. */
+  /* Brand scale — neutral per theme: black on light (default),
+     white on dark. See :root / .dark below. */
   --color-brand-50: var(--brand-50);
   --color-brand-100: var(--brand-100);
   --color-brand-200: var(--brand-200);
   --color-brand-300: var(--brand-300);
   --color-brand-400: var(--brand-400);
-  --color-brand-500: #008000;
-  --color-brand-600: #009900;
-  --color-brand-700: #00a600;
-  --color-brand-800: #00c800;
-  --color-brand-900: #00e500;
-  --color-primary: #008000;
-  --color-primary-hover: #009900;
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
   --color-vibrancy: var(--app-sidebar);
 
   /* Semantic surfaces */
@@ -70,6 +70,15 @@
 :root {
   color-scheme: light;
   --app-bg: #fdfaf6;
+  --brand-500: #000000;
+  --brand-600: #1c1c1c;
+  --brand-700: #333333;
+  --brand-800: #4d4d4d;
+  --brand-900: #666666;
+  --brand-300: #666666;
+  --brand-400: #4d4d4d;
+  --brand-primary: #000000;
+  --brand-primary-hover: #1c1c1c;
   --app-bg-alt: #f7f3ee;
   --app-surface: #ffffff;
   --app-surface-2: #f4f4f5;
@@ -86,6 +95,15 @@
 .dark {
   color-scheme: dark;
   --app-bg: #202020;
+  --brand-500: #ffffff;
+  --brand-600: #e6e6e6;
+  --brand-700: #cccccc;
+  --brand-800: #b3b3b3;
+  --brand-900: #999999;
+  --brand-300: #cccccc;
+  --brand-400: #b3b3b3;
+  --brand-primary: #ffffff;
+  --brand-primary-hover: #e6e6e6;
   --app-bg-alt: #2a2a2a;
   --app-surface: #202020;
   --app-surface-2: #2a2a2a;

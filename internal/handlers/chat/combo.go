@@ -632,9 +632,38 @@ func (h *ChatHandler) applyComboStrategy(strategy string, models []string, combo
 			ranked := h.jarvisRankModels(rotated)
 			return ranked
 		default:
-			out := make([]string, len(models))
-			copy(out, models)
-			return out
+			h.stickyMu.Lock()
+			defer h.stickyMu.Unlock()
+			if h.stickyState == nil {
+				h.stickyState = make(map[string]*comboStickyState)
+			}
+			key := comboName
+			if key == "" {
+				key = "__default__"
+			}
+			state, exists := h.stickyState[key]
+			if !exists {
+				state = &comboStickyState{Index: 0, ConsecutiveUseCount: 0}
+				h.stickyState[key] = state
+			}
+			servingIndex := state.Index % len(models)
+			if newTurn {
+				state.ConsecutiveUseCount++
+				if state.ConsecutiveUseCount >= stickyLimit {
+					state.Index = (servingIndex + 1) % len(models)
+					state.ConsecutiveUseCount = 0
+				}
+				state.ServingIndex = servingIndex
+			} else {
+				servingIndex = state.ServingIndex
+			}
+
+			rotated := make([]string, len(models))
+			for i := 0; i < len(models); i++ {
+				rotated[i] = models[(servingIndex+i)%len(models)]
+			}
+
+			return rotated
 	}
 }
 
