@@ -1111,6 +1111,24 @@ func widgetPidPath() string {
 
 func debugStack() string { return string(debug.Stack()) }
 
+// tryAcquireWidgetSingleton briefly claims the named widget mutex. It is
+// platform-specific because the Linux build must not reference Windows APIs.
+// The returned available value distinguishes an existing widget or a failed
+// mutex call from a platform where widgets are not supported.
+func tryAcquireWidgetSingleton() (acquired, available bool) {
+	name, _ := windows.UTF16PtrFromString("9routerWidgetSingleton")
+	handle, _, _ := pCreateMutexW.Call(0, 1, uintptr(unsafe.Pointer(name)))
+	if handle == 0 {
+		return false, false
+	}
+	errCode, _, _ := pGetLastError.Call()
+	_, _, _ = pCloseHandleW.Call(handle)
+	if errCode == errAlreadyExists {
+		return false, true
+	}
+	return true, true
+}
+
 // widgetSingletonActive reports whether a widget instance is alive (or
 // still booting), via the same named mutex runWidget holds. The test handle
 // is closed immediately so it never blocks a real widget from starting.

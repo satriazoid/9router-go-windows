@@ -13,11 +13,9 @@ import (
 	"strings"
 	"syscall"
 	"time"
-	"unsafe"
 
 	"github.com/urfave/cli/v2"
 	"go.uber.org/fx"
-	"golang.org/x/sys/windows"
 
 	"9router/proxy/internal/app"
 	"9router/proxy/internal/daemon"
@@ -171,38 +169,33 @@ func main() {
 				Usage: "Mini live-activity window (always on top) — polls /api/live every 1.2s",
 				Subcommands: []*cli.Command{
 					{
-							Name:  "start",
-							Usage: "Start the widget desktop window",
-							Action: func(cCtx *cli.Context) error {
-								// Child process (JR_WIDGET_CHILD=1): langsung buka window,
-								// jangan spawn lagi (mencegah infinite loop).
-								if os.Getenv("JR_WIDGET_CHILD") == "1" {
-									runWidget(cCtx.Args().Slice())
-									return nil
-								}
-								// Parent: cek singleton via named mutex.
-								name, _ := windows.UTF16PtrFromString("9routerWidgetSingleton")
-								h, _, _ := pCreateMutexW.Call(0, 1, uintptr(unsafe.Pointer(name)))
-								if h != 0 {
-									errCode, _, _ := pGetLastError.Call()
-									if errCode == errAlreadyExists {
-										_, _, _ = pCloseHandleW.Call(h)
-										fmt.Println("Widget sudah berjalan")
-										return nil
-									}
-									// Mutex baru dibuat → spawn satu child.
-									_, _, _ = pCloseHandleW.Call(h)
-									cmd := exec.Command(os.Args[0], "widget", "start")
-									cmd.Env = append(os.Environ(), "JR_WIDGET_CHILD=1")
-									cmd.SysProcAttr = detachedSysProcAttr()
-									if err := cmd.Start(); err != nil {
-										return cli.NewExitError(fmt.Sprintf("Failed to start widget: %v", err), 1)
-									}
-									fmt.Printf("Widget started (PID %d)\n", cmd.Process.Pid)
-								}
+						Name:  "start",
+						Usage: "Start the widget desktop window",
+						Action: func(cCtx *cli.Context) error {
+							// Child process (JR_WIDGET_CHILD=1): langsung buka window,
+							// jangan spawn lagi (mencegah infinite loop).
+							if os.Getenv("JR_WIDGET_CHILD") == "1" {
+								runWidget(cCtx.Args().Slice())
 								return nil
-							},
+							}
+							// Parent: cek singleton via named mutex.
+							acquired, available := tryAcquireWidgetSingleton()
+							if available && !acquired {
+								fmt.Println("Widget sudah berjalan")
+								return nil
+							}
+							if acquired {
+								cmd := exec.CommandContext(cCtx.Context, os.Args[0], "widget", "start")
+								cmd.Env = append(os.Environ(), "JR_WIDGET_CHILD=1")
+								cmd.SysProcAttr = detachedSysProcAttr()
+								if err := cmd.Start(); err != nil {
+									return cli.Exit(fmt.Sprintf("Failed to start widget: %v", err), 1)
+								}
+								fmt.Printf("Widget started (PID %d)\n", cmd.Process.Pid)
+							}
+							return nil
 						},
+					},
 					{
 						Name:  "stop",
 						Usage: "Stop the widget desktop window",
@@ -348,18 +341,15 @@ func runServer(cCtx *cli.Context) error {
 	// Auto-spawn widget after server is up (hanya sekali via mutex singleton).
 	// Ini memastikan widget muncul saat `9router-go start` (termasuk dari hub-anything-cli).
 	if os.Getenv("JR_WIDGET_CHILD") != "1" {
-		name, _ := windows.UTF16PtrFromString("9routerWidgetSingleton")
-		h, _, _ := pCreateMutexW.Call(0, 1, uintptr(unsafe.Pointer(name)))
-		if h != 0 {
-			errCode, _, _ := pGetLastError.Call()
-			if errCode != errAlreadyExists {
-				// Mutex sukses dibuat, spawn child dengan env JR_WIDGET_CHILD=1
-				cmd := exec.Command(os.Args[0], "widget", "start")
-				cmd.Env = append(os.Environ(), "JR_WIDGET_CHILD=1")
-				cmd.SysProcAttr = detachedSysProcAttr()
-				cmd.Start()
+		acquired, available := tryAcquireWidgetSingleton()
+		if available && acquired {
+			// Mutex sukses dibuat, spawn child dengan env JR_WIDGET_CHILD=1
+			cmd := exec.CommandContext(cCtx.Context, os.Args[0], "widget", "start")
+			cmd.Env = append(os.Environ(), "JR_WIDGET_CHILD=1")
+			cmd.SysProcAttr = detachedSysProcAttr()
+			if err := cmd.Start(); err != nil {
+				log.Printf("[config] warning: failed to start widget: %v", err)
 			}
-			_, _, _ = pCloseHandleW.Call(h)
 		}
 	}
 
