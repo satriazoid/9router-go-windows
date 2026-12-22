@@ -593,6 +593,19 @@ func (h *ChatHandler) applyComboStrategy(strategy string, models []string, combo
 		out := make([]string, len(models))
 		copy(out, models)
 		return out
+	case "fusion":
+		// Fusion preserves the configured panel order; the judge synthesizes
+		// from whatever models the panel supplies, never reordering.
+		out := make([]string, len(models))
+		copy(out, models)
+		return out
+	case "fallback":
+		// Fallback walks the stored model list in order; next request starts
+		// from the beginning (no rotation) so each turn independently picks
+		// the next capable model.
+		out := make([]string, len(models))
+		copy(out, models)
+		return out
 	case "jarvis":
 			// Jarvis uses the same stored order as fallback but applies
 			// per-attempt first-token timeout + health demotion downstream.
