@@ -500,7 +500,7 @@
           <button
             type="button"
             onclick={() => (showEnableTunnelModal = true)}
-            class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs transition cursor-pointer shadow-sm"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white dark:text-black font-semibold text-xs transition cursor-pointer shadow-sm"
           >
             <CloudUpload class="w-3.5 h-3.5" />
             <span>Enable</span>
@@ -520,7 +520,7 @@
                 showEnableTunnelModal = true
               }
             }}
-            class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs transition cursor-pointer shadow-sm"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white dark:text-black font-semibold text-xs transition cursor-pointer shadow-sm"
           >
             <CloudUpload class="w-3.5 h-3.5" />
             <span>Enable</span>

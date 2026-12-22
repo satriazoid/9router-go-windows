@@ -610,7 +610,7 @@
                   onclick={() => (trendMode = 'costs')}
                   class="rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer {trendMode ===
                   'costs'
-                    ? 'bg-brand-500 text-white shadow-sm'
+                    ? 'bg-brand-500 text-white dark:text-black shadow-sm'
                     : 'text-text-muted hover:text-text-main'}"
                 >
                   Costs
@@ -620,7 +620,7 @@
                   onclick={() => (trendMode = 'tokens')}
                   class="rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer {trendMode ===
                   'tokens'
-                    ? 'bg-brand-500 text-white shadow-sm'
+                    ? 'bg-brand-500 text-white dark:text-black shadow-sm'
                     : 'text-text-muted hover:text-text-main'}"
                 >
                   Tokens

@@ -269,7 +269,7 @@
     <button
       type="button"
       onclick={() => onCreate?.()}
-      class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs shadow-md shadow-brand-500/20 transition cursor-pointer"
+      class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white dark:text-black font-semibold text-xs shadow-md shadow-brand-500/20 transition cursor-pointer"
     >
       <Plus class="w-4 h-4" />
       <span>Create Key</span>

@@ -138,7 +138,7 @@
         <!-- Icon box -->
         <div
           class="size-10 rounded-xl flex items-center justify-center shrink-0 {skill.isEntry
-            ? 'bg-brand-500 text-white shadow-[var(--shadow-warm)]'
+            ? 'bg-brand-500 text-white dark:text-black shadow-[var(--shadow-warm)]'
             : 'bg-brand-500/10 text-brand-600 dark:text-brand-400'}"
         >
           <span class="material-symbols-outlined text-[20px]">{skill.icon}</span>

@@ -294,7 +294,7 @@
             type="button"
             onclick={save}
             disabled={isSaving}
-            class="px-3 py-1.5 text-xs font-semibold rounded-[8px] bg-brand-500 hover:bg-brand-600 text-white shadow-sm disabled:opacity-50 cursor-pointer"
+            class="px-3 py-1.5 text-xs font-semibold rounded-[8px] bg-brand-500 hover:bg-brand-600 text-white dark:text-black shadow-sm disabled:opacity-50 cursor-pointer"
           >
             {isSaving ? 'Saving...' : 'Save'}
           </button>

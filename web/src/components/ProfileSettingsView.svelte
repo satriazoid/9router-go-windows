@@ -964,7 +964,7 @@
               <button
                 type="submit"
                 disabled={isUpdatingPassword}
-                class="w-full py-2 px-3 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs transition cursor-pointer"
+                class="w-full py-2 px-3 rounded-lg bg-brand-500 hover:bg-brand-600 text-white dark:text-black font-semibold text-xs transition cursor-pointer"
               >
                 {isUpdatingPassword ? 'Updating...' : 'Update Password'}
               </button>

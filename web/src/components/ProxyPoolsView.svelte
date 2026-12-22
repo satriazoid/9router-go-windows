@@ -1419,7 +1419,7 @@
                 onclick={() => (formTab = tab.value as 'single' | 'bulk')}
                 class="flex-1 rounded-md px-3 py-1.5 text-xs font-medium transition-colors {formTab ===
                 tab.value
-                  ? 'bg-brand-500 text-white shadow-sm'
+                  ? 'bg-brand-500 text-white dark:text-black shadow-sm'
                   : 'text-text-muted hover:text-text-main'}"
               >
                 {tab.label}

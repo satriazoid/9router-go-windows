@@ -204,7 +204,7 @@
       type="button"
       onclick={save}
       disabled={saving}
-      class="inline-flex items-center gap-1.5 rounded-md bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-brand-600 cursor-pointer disabled:opacity-50"
+      class="inline-flex items-center gap-1.5 rounded-md bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white dark:text-black shadow-sm transition-colors hover:bg-brand-600 cursor-pointer disabled:opacity-50"
     >
       <span class="material-symbols-outlined text-[14px] {saving ? 'animate-spin' : ''}">{saving ? 'sync' : 'save'}</span>
       {saving ? 'Saving...' : 'Save'}

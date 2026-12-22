@@ -165,7 +165,7 @@
         type="button"
         onclick={() => (viewMode = 'costs')}
         class="rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer {viewMode === 'costs'
-          ? 'bg-brand-500 text-white shadow-sm'
+          ? 'bg-brand-500 text-white dark:text-black shadow-sm'
           : 'text-text-muted hover:text-text-main'}"
       >
         Costs
@@ -174,7 +174,7 @@
         type="button"
         onclick={() => (viewMode = 'tokens')}
         class="rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer {viewMode === 'tokens'
-          ? 'bg-brand-500 text-white shadow-sm'
+          ? 'bg-brand-500 text-white dark:text-black shadow-sm'
           : 'text-text-muted hover:text-text-main'}"
       >
         Tokens

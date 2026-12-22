@@ -1310,7 +1310,7 @@
             type="button"
             onclick={batchRebindPreset}
             disabled={bindingBatchBusy || !bindingBatchPresetId}
-            class="px-2.5 py-1 rounded-[8px] bg-brand-500 text-white text-xs font-medium disabled:opacity-50 hover:bg-primary-hover"
+            class="px-2.5 py-1 rounded-[8px] bg-brand-500 text-white dark:text-black text-xs font-medium disabled:opacity-50 hover:bg-primary-hover"
           >
             Rebind
           </button>
@@ -1837,7 +1837,7 @@
         aria-selected={bindModalTab === 'single'}
         onclick={() => (bindModalTab = 'single')}
         class="flex-1 rounded-md px-3 py-1.5 text-xs font-medium transition-colors {bindModalTab === 'single'
-          ? 'bg-brand-500 text-white shadow-sm'
+          ? 'bg-brand-500 text-white dark:text-black shadow-sm'
           : 'text-text-muted hover:text-text-main'}"
       >
         Single
@@ -1848,7 +1848,7 @@
         aria-selected={bindModalTab === 'many'}
         onclick={() => (bindModalTab = 'many')}
         class="flex-1 rounded-md px-3 py-1.5 text-xs font-medium transition-colors {bindModalTab === 'many'
-          ? 'bg-brand-500 text-white shadow-sm'
+          ? 'bg-brand-500 text-white dark:text-black shadow-sm'
           : 'text-text-muted hover:text-text-main'}"
       >
         Bulk
