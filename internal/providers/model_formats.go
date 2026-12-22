@@ -89,6 +89,8 @@ var openCodeZenModelFormats = map[string]ModelFormats{
 	// Claude (messages)
 	"claude-fable-5":    openCodeZenFormats(FormatClaude, FormatClaude),
 	"claude-fable-5-1":  openCodeZenFormats(FormatClaude, FormatClaude),
+	"claude-fable-5-2":  openCodeZenFormats(FormatClaude, FormatClaude),
+	"claude-fable-5-5":  openCodeZenFormats(FormatClaude, FormatClaude),
 	"claude-opus-5":     openCodeZenFormats(FormatClaude, FormatClaude),
 	"claude-opus-4-8":   openCodeZenFormats(FormatClaude, FormatClaude),
 	"claude-opus-4-7":   openCodeZenFormats(FormatClaude, FormatClaude),
