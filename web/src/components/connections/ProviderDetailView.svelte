@@ -3368,7 +3368,7 @@
           <button
             type="button"
             onclick={openAddKeyModal}
-            class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white shadow-sm h-7 px-3 text-xs rounded-[8px] w-full sm:w-auto"
+            class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white dark:text-black shadow-sm h-7 px-3 text-xs rounded-[8px] w-full sm:w-auto"
           >
             <span class="material-symbols-outlined text-[18px]">add</span>
             Add API Key
@@ -3561,7 +3561,7 @@
             class="relative inline-flex shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand-500/30 {isRoundRobin ? 'bg-brand-500' : 'bg-surface-3'} w-11 h-6"
           >
             <span
-              class="pointer-events-none inline-block rounded-full bg-white shadow-sm transform transition duration-200 ease-in-out {isRoundRobin ? 'translate-x-5' : 'translate-x-0.5'} size-5 mt-0.5"
+              class="pointer-events-none inline-block rounded-full {isRoundRobin ? 'bg-brand-on' : 'bg-white'} shadow-sm transform transition duration-200 ease-in-out {isRoundRobin ? 'translate-x-5' : 'translate-x-0.5'} size-5 mt-0.5"
             ></span>
           </button>
           {#if isRoundRobin}
@@ -3660,7 +3660,7 @@
             type="button"
             onclick={startFreebuffFlow}
             disabled={isAuthorizingFreebuff}
-            class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white shadow-sm h-8 px-4 text-xs rounded-[8px]"
+            class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white dark:text-black shadow-sm h-8 px-4 text-xs rounded-[8px]"
           >
             <span class="material-symbols-outlined text-[18px]">vpn_key</span>
             {isAuthorizingFreebuff ? 'Polling Authorization...' : 'Authorize Freebuff CLI'}
@@ -3669,7 +3669,7 @@
           <button
             type="button"
             onclick={handleAddConnectionClick}
-            class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white shadow-sm h-8 px-4 text-xs rounded-[8px]"
+            class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white dark:text-black shadow-sm h-8 px-4 text-xs rounded-[8px]"
           >
             <span class="material-symbols-outlined text-[18px]">login</span>
             Connect Google Account
@@ -3678,7 +3678,7 @@
           <button
             type="button"
             onclick={handleAddConnectionClick}
-            class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white shadow-sm h-8 px-4 text-xs rounded-[8px]"
+            class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white dark:text-black shadow-sm h-8 px-4 text-xs rounded-[8px]"
           >
             <span class="material-symbols-outlined text-[18px]">login</span>
             Connect Kiro
@@ -3695,7 +3695,7 @@
           <button
             type="button"
             onclick={openAddKeyModal}
-            class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white shadow-sm h-8 px-4 text-xs rounded-[8px]"
+            class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white dark:text-black shadow-sm h-8 px-4 text-xs rounded-[8px]"
           >
             <span class="material-symbols-outlined text-[18px]">key</span>
             {apiKeyButtonLabel}
@@ -3704,7 +3704,7 @@
           <button
             type="button"
             onclick={handleAddConnectionClick}
-            class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white shadow-sm h-8 px-4 text-xs rounded-[8px]"
+            class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white dark:text-black shadow-sm h-8 px-4 text-xs rounded-[8px]"
           >
             <span class="material-symbols-outlined text-[18px]">add</span>
             Add Connection
@@ -4080,7 +4080,7 @@
                       class="relative inline-flex shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand-500/30 {isConnActive ? 'bg-brand-500' : 'bg-surface-3'} w-8 h-4"
                     >
                       <span
-                        class="pointer-events-none inline-block rounded-full bg-white shadow-sm transform transition duration-200 ease-in-out {isConnActive ? 'translate-x-4' : 'translate-x-0.5'} size-3 mt-0.5"
+                        class="pointer-events-none inline-block rounded-full {isConnActive ? 'bg-brand-on' : 'bg-white'} shadow-sm transform transition duration-200 ease-in-out {isConnActive ? 'translate-x-4' : 'translate-x-0.5'} size-3 mt-0.5"
                       ></span>
                     </button>
                   </div>
@@ -4100,7 +4100,7 @@
           type="button"
           onclick={startFreebuffFlow}
           disabled={isAuthorizingFreebuff}
-          class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white shadow-sm h-7 px-3 text-xs rounded-[8px] w-full sm:w-auto"
+          class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white dark:text-black shadow-sm h-7 px-3 text-xs rounded-[8px] w-full sm:w-auto"
         >
           <span class="material-symbols-outlined text-[18px]">vpn_key</span>
           {isAuthorizingFreebuff ? 'Polling Authorization...' : 'Authorize Freebuff CLI'}
@@ -4109,7 +4109,7 @@
         <button
           type="button"
           onclick={handleAddConnectionClick}
-          class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white shadow-sm h-7 px-3 text-xs rounded-[8px] w-full sm:w-auto"
+          class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white dark:text-black shadow-sm h-7 px-3 text-xs rounded-[8px] w-full sm:w-auto"
         >
           <span class="material-symbols-outlined text-[18px]">login</span>
           Connect Kiro
@@ -4126,7 +4126,7 @@
         <button
           type="button"
           onclick={openAddKeyModal}
-          class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white shadow-sm h-7 px-3 text-xs rounded-[8px] w-full sm:w-auto"
+          class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white dark:text-black shadow-sm h-7 px-3 text-xs rounded-[8px] w-full sm:w-auto"
         >
           <span class="material-symbols-outlined text-[18px]">key</span>
           {apiKeyButtonLabel}
@@ -4135,7 +4135,7 @@
         <button
           type="button"
           onclick={handleAddConnectionClick}
-          class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white shadow-sm h-7 px-3 text-xs rounded-[8px] w-full sm:w-auto"
+          class="inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] bg-brand-500 hover:bg-brand-600 text-white dark:text-black shadow-sm h-7 px-3 text-xs rounded-[8px] w-full sm:w-auto"
         >
           <span class="material-symbols-outlined text-[18px]">add</span>
           Add
@@ -5184,7 +5184,7 @@
               }
             }}
             disabled={isConnecting}
-            class="flex-1 py-1.5 text-xs font-semibold rounded-[8px] bg-brand-500 hover:bg-brand-600 text-white shadow-sm disabled:opacity-50 cursor-pointer"
+            class="flex-1 py-1.5 text-xs font-semibold rounded-[8px] bg-brand-500 hover:bg-brand-600 text-white dark:text-black shadow-sm disabled:opacity-50 cursor-pointer"
           >
             {isConnecting ? 'Checking…' : deviceUserCode ? 'Check now' : providerId === 'freebuff' ? 'Check & Connect' : 'Connect'}
           </button>

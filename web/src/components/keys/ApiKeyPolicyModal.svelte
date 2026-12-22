@@ -477,7 +477,7 @@
         <button
           type="submit"
           disabled={isSaving}
-          class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-md shadow-brand-500/25 transition cursor-pointer disabled:opacity-60"
+          class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white dark:text-black font-bold shadow-md shadow-brand-500/25 transition cursor-pointer disabled:opacity-60"
         >
           {#if isSaving}
             <Loader2 class="w-3.5 h-3.5 animate-spin" />

@@ -245,7 +245,7 @@
           type="button"
           onclick={save}
           disabled={saving || loading || tooMany || anyRowError || (!hasRows && saved)}
-          class="rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-primary-hover disabled:opacity-50"
+          class="rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white dark:text-black transition-colors hover:bg-primary-hover disabled:opacity-50"
         >
           {saving ? 'Saving…' : 'Save headers'}
         </button>

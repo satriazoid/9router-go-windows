@@ -818,7 +818,7 @@
                 {#each ['default', '100k', '150k', '180k'] as opt}
                   <button
                     type="button"
-                    class="px-2 py-0.5 text-[11px] font-medium rounded-md transition-colors {autoCompactWindow === opt ? 'bg-brand-500 text-white' : 'text-text-muted hover:text-text-main'}"
+                    class="px-2 py-0.5 text-[11px] font-medium rounded-md transition-colors {autoCompactWindow === opt ? 'bg-brand-500 text-white dark:text-black' : 'text-text-muted hover:text-text-main'}"
                     onclick={() => (autoCompactWindow = opt as any)}
                   >
                     {opt === 'default' ? 'Default' : opt}
@@ -839,7 +839,7 @@
                   checked={enable1mContext}
                   onchange={(e) => (enable1mContext = e.currentTarget.checked)}
                 />
-                <div class="w-9 h-5 bg-surface-3 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-500 border border-border"></div>
+                <div class="w-9 h-5 bg-surface-3 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white peer-checked:after:bg-brand-on after:border-border after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-500 border border-border"></div>
               </label>
             </div>
           </div>
@@ -922,7 +922,7 @@
         <button
           type="button"
           onclick={() => (selectedTool = null)}
-          class="py-2 px-5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs transition cursor-pointer"
+          class="py-2 px-5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white dark:text-black font-semibold text-xs transition cursor-pointer"
         >
           Done
         </button>

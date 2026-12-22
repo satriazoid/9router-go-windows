@@ -34,7 +34,7 @@
   } = $props()
   const variants: Record<Variant, string> = {
     primary:
-      'bg-brand-500 hover:bg-brand-600 text-white shadow-sm disabled:bg-surface-3 disabled:text-text-muted',
+      'bg-brand-500 hover:bg-brand-600 text-brand-on shadow-sm disabled:bg-surface-3 disabled:text-text-muted',
     secondary:
       'bg-surface-2 hover:bg-surface-3 text-text-main border border-border disabled:opacity-50',
     outline:

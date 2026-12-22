@@ -35,7 +35,7 @@
     : 'bg-surface-3'}"
 >
   <span
-    class="inline-block {size === 'sm' ? 'h-3 w-3' : 'h-3.5 w-3.5'} transform rounded-full bg-white shadow transition-transform {checked
+    class="inline-block {size === 'sm' ? 'h-3 w-3' : 'h-3.5 w-3.5'} transform rounded-full {checked ? 'bg-brand-on' : 'bg-white'} shadow transition-transform {checked
       ? (size === 'sm' ? 'translate-x-[13px]' : 'translate-x-[18px]')
       : 'translate-x-[2px]'}"
   ></span>

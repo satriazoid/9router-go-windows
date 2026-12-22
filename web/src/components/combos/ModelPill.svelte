@@ -32,7 +32,7 @@
   onclick={handleClick}
   class={`px-2 py-1 rounded-xl text-xs font-medium transition-all border hover:cursor-pointer flex items-center gap-1 ${
     isAdded
-      ? 'bg-brand-500 text-white border-brand-500 hover:bg-brand-600'
+      ? 'bg-brand-500 text-white dark:text-black border-brand-500 hover:bg-brand-600'
       : 'bg-surface border-border text-text-main hover:border-brand-500/50 hover:bg-brand-500/5'
   }`}
 >

@@ -593,6 +593,19 @@ func (h *ChatHandler) applyComboStrategy(strategy string, models []string, combo
 		out := make([]string, len(models))
 		copy(out, models)
 		return out
+	case "fusion":
+		// Fusion preserves the configured panel order; the judge synthesizes
+		// from whatever models the panel supplies, never reordering.
+		out := make([]string, len(models))
+		copy(out, models)
+		return out
+	case "fallback":
+		// Fallback walks the stored model list in order; next request starts
+		// from the beginning (no rotation) so each turn independently picks
+		// the next capable model.
+		out := make([]string, len(models))
+		copy(out, models)
+		return out
 	case "jarvis":
 			// Jarvis uses the same stored order as fallback but applies
 			// per-attempt first-token timeout + health demotion downstream.
@@ -632,9 +645,38 @@ func (h *ChatHandler) applyComboStrategy(strategy string, models []string, combo
 			ranked := h.jarvisRankModels(rotated)
 			return ranked
 		default:
-			out := make([]string, len(models))
-			copy(out, models)
-			return out
+			h.stickyMu.Lock()
+			defer h.stickyMu.Unlock()
+			if h.stickyState == nil {
+				h.stickyState = make(map[string]*comboStickyState)
+			}
+			key := comboName
+			if key == "" {
+				key = "__default__"
+			}
+			state, exists := h.stickyState[key]
+			if !exists {
+				state = &comboStickyState{Index: 0, ConsecutiveUseCount: 0}
+				h.stickyState[key] = state
+			}
+			servingIndex := state.Index % len(models)
+			if newTurn {
+				state.ConsecutiveUseCount++
+				if state.ConsecutiveUseCount >= stickyLimit {
+					state.Index = (servingIndex + 1) % len(models)
+					state.ConsecutiveUseCount = 0
+				}
+				state.ServingIndex = servingIndex
+			} else {
+				servingIndex = state.ServingIndex
+			}
+
+			rotated := make([]string, len(models))
+			for i := 0; i < len(models); i++ {
+				rotated[i] = models[(servingIndex+i)%len(models)]
+			}
+
+			return rotated
 	}
 }
 

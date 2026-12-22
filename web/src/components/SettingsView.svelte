@@ -80,7 +80,7 @@
       type="button"
       onclick={handleSave}
       disabled={isSaving}
-      class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-body text-xs font-bold shadow-md shadow-brand-500/25 transition cursor-pointer"
+      class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white dark:text-black font-body text-xs font-bold shadow-md shadow-brand-500/25 transition cursor-pointer"
     >
       {#if isSaving}
         <Loader2 class="w-3.5 h-3.5 animate-spin" />
